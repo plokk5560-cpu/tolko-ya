@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow"><meta name="theme-color" content="#163f66">
+  <title>Админка — Только Я</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body class="admin">
+
+<section class="admin-login hidden" id="loginView">
+  <form class="form-card" id="loginForm">
+    <a class="brand" href="/"><i>✦</i> только <b>Я</b></a>
+    <span class="kicker">ПАНЕЛЬ УПРАВЛЕНИЯ</span>
+    <h1>Вход для<br><em>администратора</em></h1>
+    <label>E-mail<input name="email" type="email" required autocomplete="username"></label>
+    <label>Пароль<input name="password" type="password" required autocomplete="current-password"></label>
+    <button class="dark-btn" type="submit">Войти <span>→</span></button>
+    <p class="form-error" id="loginError"></p>
+  </form>
+</section>
+
+<div class="admin-shell hidden" id="appView">
+  <aside class="sidebar">
+    <a class="brand" href="/"><i>✦</i> только <b>Я</b></a>
+    <nav class="admin-nav">
+      <a href="#overview" data-view="overview">Обзор</a>
+      <a href="#appointments" data-view="appointments">Заявки <span class="badge hidden" id="newBadge"></span></a>
+      <a href="#specialists" data-view="specialists">Специалисты</a>
+      <a href="#users" data-view="users">Пользователи</a>
+      <a href="#tests" data-view="tests">Тесты</a>
+    </nav>
+    <div class="sidebar-user"><strong id="adminName"></strong><a href="/">На сайт ↗</a><button id="logoutBtn">Выйти</button></div>
+  </aside>
+  <main class="admin-main" id="view"></main>
+</div>
+
+<div class="modal hidden" id="modal"><div class="modal-backdrop"></div><div class="modal-box"><button class="close" id="closeModal" aria-label="Закрыть">×</button><div id="modalBody"></div></div></div>
+<div class="toast" id="toast"></div>
+<script src="admin.js"></script>
+</body>
+</html>

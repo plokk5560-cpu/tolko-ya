@@ -1,0 +1,56 @@
+/* Дополнительная адаптация для iOS Safari и небольших экранов */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;-webkit-tap-highlight-color:transparent}body{min-width:320px;-webkit-overflow-scrolling:touch}img{display:block;max-width:100%}button,a,input,select{touch-action:manipulation}button{-webkit-appearance:none;appearance:none}input,select,button{font-family:inherit}
+
+@media (max-width:800px){
+  .header{height:68px;height:calc(68px + env(safe-area-inset-top));padding-top:env(safe-area-inset-top)}
+  .nav{height:68px}
+  nav.open{top:calc(68px + env(safe-area-inset-top));max-height:calc(100vh - 88px);max-height:calc(100svh - 88px);overflow-y:auto;-webkit-overflow-scrolling:touch}
+  .hero-grid{min-height:0}
+  .hero-art{width:100%;overflow:visible}
+  .art-card{width:min(370px,82vw);max-width:100%;margin:auto}
+  .specialists-grid,.tests-grid{align-items:stretch}
+  .specialist{min-width:0}
+  .form-card input,.form-card select,.modal-box input,.modal-box select{font-size:16px;min-height:46px}
+  .form-card input[type=date]{-webkit-appearance:none;appearance:none}
+  .form-card .dark-btn,.modal-box .dark-btn{min-height:48px}
+  .modal{padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+  .modal-box{max-height:calc(100vh - 30px);max-height:calc(100svh - 30px);overflow-y:auto;-webkit-overflow-scrolling:touch}
+  .toast{right:18px;bottom:calc(18px + env(safe-area-inset-bottom));max-width:calc(100vw - 36px)}
+}
+
+@media (max-width:520px){
+  .wrap{width:100%;max-width:100%;padding-left:18px;padding-right:18px}
+  .hero{padding-top:48px;padding-bottom:48px}
+  .hero h1,h2,.help h2,.appointment h2,.location h2{letter-spacing:-1.2px}
+  .hero p{font-size:14px}
+  .hero-actions{align-items:flex-start;flex-direction:column;gap:20px}
+  .hero-actions .dark-btn{width:100%;justify-content:space-between}
+  .hero-art{min-height:350px;margin-top:8px}
+  .art-card{width:min(330px,84vw);height:330px}
+  .art-label{font-size:15px;padding:14px 16px;left:-8px;bottom:18px}
+  .circle-note{width:92px;height:92px;font-size:12px;right:0;top:32px}
+  .leaf{font-size:45px;right:7%;bottom:14px}
+  .numbers-grid{grid-template-columns:1fr 1fr;padding-top:22px;padding-bottom:22px}
+  .numbers-grid div{min-height:42px}
+  .section,.soft-section,.location{padding-top:64px;padding-bottom:64px}
+  .section-head{margin-bottom:28px}
+  .section-head h2{font-size:40px}
+  .filters{gap:7px}
+  .filter{padding:9px 12px}
+  .specialist img{height:clamp(290px,88vw,360px);object-position:center 15%}
+  .specialist-info h3{font-size:23px}
+  .card-actions{flex-wrap:wrap}
+  .card-actions .small-btn{flex:1;min-width:110px}
+  .two{grid-template-columns:1fr;gap:0}
+  .form-card{width:100%;padding:20px 17px}
+  .location-grid{width:100%}
+  .map{height:270px;border-width:7px}
+  .footer-grid{padding-bottom:env(safe-area-inset-bottom)}
+  .copyright{margin-top:35px;padding-bottom:8px}
+}
+
+@supports (-webkit-touch-callout:none){
+  .header{backdrop-filter:none;-webkit-backdrop-filter:none;background:#fffaf5}
+  .hero,.soft-section,.help,.location{background-attachment:scroll}
+  .modal-backdrop{backdrop-filter:none;-webkit-backdrop-filter:none}
+}
